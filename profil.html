@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil | EASA</title>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       OVERRIDE MEMBER CARD - FOTO KOTAK
+       ============================================ */
+    
+    .member-card .member-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px !important;
+      object-fit: cover;
+      margin: 0 auto 18px;
+      border: 3px solid white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .member-card:hover .member-img {
+      transform: scale(1.05);
+      border-color: var(--primary-blue);
+      box-shadow: 0 8px 25px rgba(0, 123, 255, 0.2);
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+
+    @media (max-width: 768px) {
+      .member-card .member-img {
+        width: 100px;
+        height: 100px;
+        border-radius: 10px !important;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .member-card .member-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px !important;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .member-card .member-img {
+        width: 70px;
+        height: 70px;
+        border-radius: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" id="adminLogo">
+        <img src="assets/images/logo.png" alt="EASA Logo" class="navbar-logo">
+        EASA
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="navbar"></div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Profil EASA</h1>
+      <p>Mengenal lebih dalam tentang English Arabic Student Association<br>UIN Prof. K.H. Saifuddin Zuhri Purwokerto</p>
+      <a href="#sejarah" class="btn-hero">
+        <i class="bi bi-arrow-down-circle"></i> Pelajari Lebih Lanjut
+      </a>
+    </div>
+  </section>
+
+  <!-- Sejarah -->
+  <section class="sejarah-section" id="sejarah">
+    <div class="container">
+      <h2 class="section-title">Sejarah Singkat</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card border-0 shadow-lg p-4 p-lg-5">
+            <div class="row align-items-center">
+              <div class="col-lg-4 text-center mb-4 mb-lg-0">
+                <div class="position-relative d-inline-block">
+                  <i class="bi bi-clock-history display-1 text-primary"></i>
+                  <div class="timeline-marker"></div>
+                </div>
+                <h4 class="mt-3 fw-bold text-primary">Sejak 2004</h4>
+              </div>
+              <div class="col-lg-8">
+                <p class="lead text-muted mb-4"><i class="bi bi-quote text-primary fs-4 me-2"></i>Perjalanan panjang membentuk identitas yang kuat</p>
+                <p class="mb-4">EASA pertama kali direkomendasikan pada Kongres Mahasiswa STAIN Purwokerto tanggal 30 Mei 2004. Saat itu, kampus hijau belum resmi beralih nama menjadi UIN SAIZU. Kemudian, EASA diresmikan pada 22 Juli 2004, yang hingga kini diperingati sebagai hari berdirinya EASA.</p>
+                <p class="mb-4">Pada awal berdirinya, EASA merupakan singkatan dari <strong>English Arabic Speaking Association</strong>. Namun, pada tahun 2019 namanya berubah menjadi <strong>English Arabic Student Association</strong>, yang digunakan hingga sekarang.</p>
+                <p>Pada awal berdirinya, EASA hadir dengan 2 divisi bahasa, yaitu divisi Bahasa Arab dan divisi Bahasa Inggris. Sesuai dengan tujuan berdirinya UKM EASA, kedua divisi ini berfokus pada pengembangan kemampuan kedua bahasa tersebut.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mt-5 g-4">
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                  <div class="nilai-icon"><i class="bi bi-plus-circle"></i></div>
+                  <h5 class="fw-bold text-primary">Tahun 2016</h5>
+                  <p>Divisi Management ditambahkan untuk melatih kepemimpinan dan mengembangkan UKM EASA</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                  <div class="nilai-icon"><i class="bi bi-megaphone"></i></div>
+                  <h5 class="fw-bold text-primary">Tahun 2020</h5>
+                  <p>Divisi CI (Communication & Information) lahir untuk inovasi digital dan publikasi</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                  <div class="nilai-icon"><i class="bi bi-people"></i></div>
+                  <h5 class="fw-bold text-primary">Kini</h5>
+                  <p>6 divisi utama dengan ratusan anggota aktif berkontribusi</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Struktur Organisasi -->
+  <section class="struktur-section">
+    <div class="container">
+      <h2 class="section-title">Struktur Kepengurusan</h2>
+
+      <!-- Daily Managers -->
+      <div class="divisi-header">
+        <h3><i class="bi bi-star-fill me-2"></i> Dewan Pengawas</h3>
+        <p>Pengawas Jalannya Organisasi.</p>
+      </div>
+      <div class="member-grid justify-center">
+        <div class="member-card">
+          <img src="assets/images/pengurus/Dewa/Diky.jpg" class="member-img" alt="Rendi Maulana Asri">
+          <div class="member-name">Diki Yunia Syahputra</div>
+          <div class="member-role">Ketua Dewa</div>
+          <div class="member-divisi">Dewan Pengawas</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/Dewa/laila.jpg" class="member-img" alt="Nanda Wicaksono Sukarya">
+          <div class="member-name">Nur Lailatul Hidayah</div>
+          <div class="member-role">Secretary Dewa</div>
+          <div class="member-divisi">Dewan Pengawas</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/Dewa/Umar.jpg" class="member-img" alt="Chusnul Khotimah">
+          <div class="member-name">Umar Syaifullah</div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">Dewan Pengawas</div>
+        </div>
+      </div>
+
+      <!-- Daily Managers -->
+      <div class="divisi-header">
+        <h3><i class="bi bi-star-fill me-2"></i> Daily Managers</h3>
+        <p>Pimpinan Utama Organisasi</p>
+      </div>
+      <div class="member-grid justify-center">
+        <div class="member-card">
+          <img src="assets/images/pengurus/BPH/rendi.jpg" class="member-img" alt="Rendi Maulana Asri">
+          <div class="member-name">Rendi Maulana Asri</div>
+          <div class="member-role">President</div>
+          <div class="member-divisi">Daily Managers</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/BPH/nanda.jpg" class="member-img" alt="Nanda Wicaksono Sukarya">
+          <div class="member-name">Nanda Wicaksono Sukarya</div>
+          <div class="member-role">Vice President</div>
+          <div class="member-divisi">Daily Managers</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/BPH/chusnul.jpg" class="member-img" alt="Chusnul Khotimah">
+          <div class="member-name">Chusnul Khotimah</div>
+          <div class="member-role">Secretary 1</div>
+          <div class="member-divisi">Daily Managers</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/BPH/atha.jpg" class="member-img" alt="Atha">
+          <div class="member-name">Atha Rohadatul Aisy </div>
+          <div class="member-role">Secretary 2</div>
+          <div class="member-divisi">Daily Managers</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/BPH/dita.jpg" class="member-img" alt="Dita Agnia">
+          <div class="member-name">Dita Aghnia Nur Faizah  </div>
+          <div class="member-role">Treasurer 1</div>
+          <div class="member-divisi">Daily Managers</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/BPH/adis.jpg" class="member-img" alt="Adis">
+          <div class="member-name">Adis Nuzulia Putri </div>
+          <div class="member-role">Treasurer 2</div>
+          <div class="member-divisi">Daily Managers</div>
+        </div>
+      </div>
+
+      <!-- 1. English Division -->
+      <div class="divisi-header mt-4">
+        <h3><i class="bi bi-people-fill me-2"></i> English Division</h3>
+        <p>Pengembangan dan Pengelolaan</p>
+      </div>
+      <div class="member-grid justify-center">
+        <div class="member-card">
+          <img src="assets/images/pengurus/English/hesti.jpg" class="member-img" alt="Hesti Apriani">
+          <div class="member-name">Hesti Apriani </div>
+          <div class="member-role">Koordinator</div>
+          <div class="member-divisi">English</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/English/hanung.jpg" class="member-img" alt="Hanung Pratiwi">
+          <div class="member-name">Hanung Pratiwi </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">English</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/English/rifi.jpg" class="member-img" alt="Nadia Putri">
+          <div class="member-name">Rifiani Nur Hidayah </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">English</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/English/ucup.jpg" class="member-img" alt="Ucup">
+          <div class="member-name">Yusuf Ardiansyah </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">English</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/English/maurin.jpg" class="member-img" alt="Delvianah Maurintania">
+          <div class="member-name">Delvianah Maurintania </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">English</div>
+        </div>
+      </div>
+
+      <!-- 2. Arabic Division -->
+      <div class="divisi-header mt-4">
+        <h3><i class="bi bi-people-fill me-2"></i> Arabic Division</h3>
+        <p>Pengembangan dan Pengelolaan</p>
+      </div>
+      <div class="member-grid justify-center">
+        <div class="member-card">
+          <img src="assets/images/pengurus/Arabic/erin.jpg" class="member-img" alt="Erin Nada Nur Nadiyah">
+          <div class="member-name">Erin Nada Nur Nadiyah </div>
+          <div class="member-role">Koordinator</div>
+          <div class="member-divisi">Arabic</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/Arabic/zahwa.jpg" class="member-img" alt="Zahwa Aliya Nawa">
+          <div class="member-name"> Zahwa Aliya Nawa </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">Arabic</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/Arabic/Dian.jpg" class="member-img" alt="Dian Agustina Nurul Anisah">
+          <div class="member-name">Dian Agustina Nurul Anisah</div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">Arabic</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/Arabic/fitri.jpg" class="member-img" alt="Fitriyani Fathul Istiqomah">
+          <div class="member-name">Fitriyani Fathul Istiqomah </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">Arabic</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/Arabic/lutfi.jpg" class="member-img" alt="Lutfiatu Nafisah">
+          <div class="member-name">Lutfiatu Nafisah </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">Arabic</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/arabic/adnin.jpg" class="member-img" alt="Adnin Ahsanun Nadiya">
+          <div class="member-name">Adnin Ahsanun Nadiya </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">Arabic</div>
+        </div>
+      </div>
+
+      <!-- 3. Management Division -->
+      <div class="divisi-header mt-4">
+        <h3><i class="bi bi-people-fill me-2"></i> Management Division</h3>
+        <p>Pengembangan dan Pengelolaan</p>
+      </div>
+      <div class="member-grid justify-center">
+        <div class="member-card">
+          <img src="assets/images/pengurus/Management/abdul.jpg" class="member-img" alt="A’bdalloh Rifqi Ghufron">
+          <div class="member-name">A’bdalloh Rifqi Ghufron </div>
+          <div class="member-role">Koordinator</div>
+          <div class="member-divisi">Management</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/Management/putri.jpg" class="member-img" alt="Dwi Putri Nuravianti">
+          <div class="member-name">Dwi Putri Nuravianti </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">Management</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/Management/risma.jpg" class="member-img" alt="Kharismatun Nikmah">
+          <div class="member-name">Kharismatun Nikmah </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">Management</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/Management/natasya.jpg" class="member-img" alt="Natasya Aulia Al-Haris">
+          <div class="member-name">Natasya Aulia Al-Haris </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">Management</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/Management/miftah.jpg" class="member-img" alt="Aulia Miftahul Qurrata Ayyun">
+          <div class="member-name">Aulia Miftahul Qurrata Ayyun </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">Management</div>
+        </div>
+      </div>
+
+      <!-- 4. Communication & Information Division -->
+      <div class="divisi-header mt-4">
+        <h3><i class="bi bi-people-fill me-2"></i> Communication & Information</h3>
+        <p>Pengembangan dan Pengelolaan</p>
+      </div>
+      <div class="member-grid justify-center">
+        <div class="member-card">
+          <img src="assets/images/pengurus/CI/ilham.jpg" class="member-img" alt="Ilham Marsya Satrio Mulya">
+          <div class="member-name"> Ilham Marsya Satrio Mulya </div>
+          <div class="member-role">Koordinator</div>
+          <div class="member-divisi">CI</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/CI/fatiha.jpg" class="member-img" alt="Fatiha Rizkya Rahma">
+          <div class="member-name">Fatiha Rizkya Rahma </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">CI</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/CI/Syinbi.jpg" class="member-img" alt="Syinbi Ayyasi Yuan Prastiwi">
+          <div class="member-name">Syinbi Ayyasi Yuan Prastiwi </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">CI</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/CI/azka.jpg" class="member-img" alt="Azka Nabila Syarifah">
+          <div class="member-name"> Azka Nabila Syarifah </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">CI</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/CI/adi.jpg" class="member-img" alt="Adi Muhammad Rifa">
+          <div class="member-name">Adi Muhammad Rifa </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">CI</div>
+        </div>
+        <div class="member-card">
+          <img src="assets/images/pengurus/CI/linda.jpg" class="member-img" alt="Linda Nuraeni">
+          <div class="member-name">Linda Nuraeni </div>
+          <div class="member-role">Anggota</div>
+          <div class="member-divisi">CI</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Nilai & Filosofi -->
+  <section class="nilai-section">
+    <div class="container">
+      <h2 class="section-title">Nilai & Filosofi</h2>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="nilai-card">
+            <div class="nilai-icon"><i class="bi bi-heart-fill"></i></div>
+            <h5>Kebersamaan</h5>
+            <p>EASA menjunjung tinggi semangat kekeluargaan dan kolaborasi dalam setiap kegiatan. Kami percaya bahwa sinergi tim adalah kunci kesuksesan.</p>
+            <div class="mt-3"><span class="badge bg-primary me-2">Teamwork</span><span class="badge bg-info">Keluarga</span></div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="nilai-card">
+            <div class="nilai-icon"><i class="bi bi-translate"></i></div>
+            <h5>Bahasa & Budaya</h5>
+            <p>Kami percaya bahwa bahasa adalah pintu menuju pemahaman lintas budaya dan peradaban. Menguasai bahasa berarti menguasai dunia.</p>
+            <div class="mt-3"><span class="badge bg-success me-2">Multilingual</span><span class="badge bg-warning text-dark">Budaya</span></div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="nilai-card">
+            <div class="nilai-icon"><i class="bi bi-trophy-fill"></i></div>
+            <h5>Prestasi & Kreativitas</h5>
+            <p>Setiap anggota didorong untuk mengembangkan potensi dan menyalurkan ide secara kreatif. Inovasi dan pencapaian adalah target kami.</p>
+            <div class="mt-3"><span class="badge bg-danger me-2">Prestasi</span><span class="badge bg-dark">Kreativitas</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script>
+    async function loadComponent(id, file) {
+      const response = await fetch(file);
+      const html = await response.text();
+      document.getElementById(id).innerHTML = html;
+
+      if (id === "navbar") {
+        initNavbar();
+      }
+    }
+
+    function initNavbar() {
+      const current = location.pathname.split("/").pop();
+      document.querySelectorAll(".nav-link").forEach(link => {
+        if (link.getAttribute("href") === current) {
+          link.classList.add("active");
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadComponent("navbar", "components/navbar.html");
+      loadComponent("footer", "components/footer.html");
+    });
+  </script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Detail Kegiatan | EASA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Utama -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       DETAIL KEGIATAN
+       ============================================ */
+
+    /* Halaman Detail - Tambahan padding top untuk navbar */
+    .detail-page {
+      padding-top: 90px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb-nav {
+      background: linear-gradient(90deg, #f8f9fa, #e9ecef);
+      padding: 12px 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .breadcrumb-nav .breadcrumb {
+      margin-bottom: 0;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb-nav .breadcrumb-item {
+      font-size: 0.9rem;
+    }
+
+    .breadcrumb-nav .breadcrumb-item a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .breadcrumb-nav .breadcrumb-item a:hover {
+      color: var(--secondary-blue);
+      text-decoration: underline;
+    }
+
+    .breadcrumb-nav .breadcrumb-item.active {
+      color: #6c757d;
+      font-weight: 600;
+    }
+
+    /* Article */
+    .article-header {
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 3px solid var(--primary-blue);
+    }
+
+    .article-title {
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 15px;
+      font-size: 2.5rem;
+      word-wrap: break-word;
+    }
+
+    .date-badge {
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      color: white;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .meta-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: #6c757d;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-info i {
+      margin-right: 5px;
+      color: var(--primary-blue);
+    }
+
+    /* Hero Image */
+    .hero-img-wrapper {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, #e0e7ff, #dbeafe);
+    }
+
+    .hero-img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-img-wrapper:hover .hero-img {
+      transform: scale(1.02);
+    }
+
+    /* Content */
+    .content-wrapper {
+      background: white;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 30px;
+    }
+
+    .content-wrapper p {
+    text-align: justify;
+    text-align-last: left;
+    line-height: 2;
+    text-indent: 2em;
+    font-size: 1.05rem;
+    color: #444;
+    margin-bottom: 1.5rem;
+}
+.article-paragraph{
+    text-align: justify;
+    text-align-last: left;
+    line-height: 2;
+    text-indent: 2em;
+}
+
+    .content-wrapper p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 25px;
+      border-top: 2px dashed #dee2e6;
+      align-items: center;
+    }
+
+    .btn-back-list {
+      background: linear-gradient(90deg, #6c757d, #868e96);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-back-list:hover {
+      background: linear-gradient(90deg, #868e96, #6c757d);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+      color: white;
+    }
+
+    .btn-share {
+      background: linear-gradient(90deg, #28a745, #20c997);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-share:hover {
+      background: linear-gradient(90deg, #20c997, #28a745);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+      color: white;
+    }
+
+    /* Loading & Error */
+    .loading-state {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid #e9ecef;
+      border-top-color: var(--primary-blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-state {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .error-state .error-icon {
+      font-size: 4rem;
+      color: #dc3545;
+      margin-bottom: 20px;
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+
+    @media (max-width: 768px) {
+      .detail-page {
+        padding-top: 80px;
+      }
+
+      .article-title {
+        font-size: 1.8rem;
+      }
+
+      .hero-img {
+        max-height: 300px;
+      }
+
+      .content-wrapper {
+        padding: 20px 15px;
+      }
+
+      .content-wrapper p {
+        font-size: 0.95rem;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .action-buttons .btn,
+      .action-buttons a {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .meta-info {
+        font-size: 0.85rem;
+        gap: 12px;
+      }
+
+      .breadcrumb-nav {
+        padding: 10px 15px;
+      }
+
+      .breadcrumb-nav .breadcrumb-item {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .detail-page {
+        padding-top: 70px;
+      }
+
+      .article-title {
+        font-size: 1.4rem;
+      }
+
+      .hero-img {
+        max-height: 200px;
+      }
+
+      .content-wrapper {
+        padding: 15px 12px;
+        border-radius: 12px;
+      }
+
+      .content-wrapper p {
+        font-size: 0.9rem;
+      }
+
+      .date-badge {
+        font-size: 0.75rem;
+        padding: 5px 14px;
+      }
+
+      .btn-back-list,
+      .btn-share {
+        font-size: 0.85rem;
+        padding: 10px 20px;
+      }
+
+      .breadcrumb-nav {
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+
+      .breadcrumb-nav .breadcrumb-item {
+        font-size: 0.7rem;
+      }
+
+      .breadcrumb-nav .breadcrumb-item i {
+        font-size: 0.65rem;
+      }
+      
+      
+    }
+  </style>
+</head>
+<body>
+
+ <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" id="adminLogo">
+        <img src="assets/images/logo.png" alt="EASA Logo" class="navbar-logo">
+        EASA
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="navbar"></div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="detail-page" id="detail-content">
+    <div class="container">
+      <!-- Loading State -->
+      <div class="loading-state" id="loadingState">
+        <div class="loading-spinner"></div>
+        <h4 class="text-primary">Memuat Data Kegiatan...</h4>
+      </div>
+
+      <!-- Konten akan diisi oleh JavaScript -->
+      <div id="detail-container" style="display: none;"></div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+<script>
+async function loadComponent(id, file) {
+    const response = await fetch(file);
+    const html = await response.text();
+    document.getElementById(id).innerHTML = html;
+
+    // Setelah navbar dimuat
+    if (id === "navbar") {
+        initNavbar();
+    }
+}
+
+// Navbar aktif
+function initNavbar() {
+    const current = location.pathname.split("/").pop();
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        if (link.getAttribute("href") === current) {
+            link.classList.add("active");
+        }
+    });
+
+   
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadComponent("navbar", "components/navbar.html");
+    loadComponent("footer", "components/footer.html");
+});
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ============================================
+    // AMBIL DATA DARI URL PARAMETER
+    // ============================================
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const kegiatanId = urlParams.get('id');
+
+    function loadKegiatanDetail() {
+      const loadingState = document.getElementById('loadingState');
+      const container = document.getElementById('detail-container');
+
+      if (!kegiatanId) {
+        loadingState.style.display = 'none';
+        container.style.display = 'block';
+        container.innerHTML = `
+          <div class="error-state">
+            <div class="error-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+            <h3 class="text-danger">ID Kegiatan Tidak Ditemukan</h3>
+            <p class="text-muted">Silakan kembali ke halaman daftar kegiatan.</p>
+            <a href="kegiatan.html" class="btn btn-primary mt-3">
+              <i class="bi bi-arrow-left me-2"></i>Kembali ke Daftar Kegiatan
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      fetch('data/kegiatan.json')
+        .then(res => {
+          if (!res.ok) throw new Error('File kegiatan.json tidak ditemukan');
+          return res.json();
+        })
+        .then(data => {
+          const kegiatan = data.find(item => item.id == kegiatanId);
+
+          loadingState.style.display = 'none';
+          container.style.display = 'block';
+
+          if (!kegiatan) {
+            container.innerHTML = `
+              <div class="error-state">
+                <div class="error-icon"><i class="bi bi-search"></i></div>
+                <h3 class="text-danger">Kegiatan Tidak Ditemukan</h3>
+                <p class="text-muted">Kegiatan yang Anda cari tidak ditemukan.</p>
+                <a href="kegiatan.html" class="btn btn-primary mt-3">
+                  <i class="bi bi-arrow-left me-2"></i>Kembali ke Daftar Kegiatan
+                </a>
+              </div>
+            `;
+            return;
+          }
+
+          renderDetail(kegiatan);
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          loadingState.style.display = 'none';
+          container.style.display = 'block';
+          container.innerHTML = `
+            <div class="error-state">
+              <div class="error-icon"><i class="bi bi-database-slash"></i></div>
+              <h3 class="text-danger">Gagal Memuat Data</h3>
+              <p class="text-muted">Terjadi kesalahan saat memuat data kegiatan.</p>
+              <a href="kegiatan.html" class="btn btn-primary mt-3">
+                <i class="bi bi-arrow-left me-2"></i>Kembali ke Daftar Kegiatan
+              </a>
+            </div>
+          `;
+        });
+    }
+
+    function renderDetail(kegiatan) {
+      const container = document.getElementById('detail-container');
+
+      const gambarUrl = kegiatan.gambar || 'https://picsum.photos/seed/' + kegiatan.id + '/1200/500';
+      const wordCount = kegiatan.deskripsi ? kegiatan.deskripsi.split(/\s+/).length : 0;
+      const readTime = Math.ceil(wordCount / 200) || 1;
+
+      container.innerHTML = `
+        <!-- Breadcrumb Navigation -->
+        <nav class="breadcrumb-nav">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
+            <li class="breadcrumb-item"><a href="kegiatan.html"><i class="bi bi-images me-1"></i>Kegiatan</a></li>
+            <li class="breadcrumb-item active" aria-current="page">${kegiatan.judul}</li>
+          </ol>
+        </nav>
+
+        <!-- Article Header -->
+        <div class="article-header">
+          <div class="date-badge">
+            <i class="bi bi-calendar3 me-1"></i>
+            ${kegiatan.tanggal}
+          </div>
+
+          <h1 class="article-title">${kegiatan.judul}</h1>
+
+          <div class="meta-info">
+            <span><i class="bi bi-clock"></i> ${readTime} menit baca</span>
+            <span><i class="bi bi-tag"></i> Kegiatan EASA</span>
+          </div>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="hero-img-wrapper">
+          <img src="${gambarUrl}"
+               class="hero-img"
+               alt="${kegiatan.judul}"
+               onerror="this.src='https://picsum.photos/seed/${kegiatan.id}/1200/500'">
+        </div>
+
+        <!-- Article Content -->
+        <div class="content-wrapper">
+  ${
+    kegiatan.deskripsi
+      ? kegiatan.deskripsi
+          .split(/\n\s*\n/)              // pisah berdasarkan baris kosong
+          .map(p => `
+            <p class="article-paragraph">
+              ${p.replace(/\n/g, "<br>")}
+            </p>
+          `)
+          .join("")
+      : `<p class="article-paragraph">Deskripsi kegiatan belum tersedia.</p>`
+  }
+</div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <a href="kegiatan.html" class="btn-back-list">
+            <i class="bi bi-arrow-left"></i> Kembali
+          </a>
+          <button class="btn-share" onclick="shareContent('${kegiatan.judul}')">
+            <i class="bi bi-share"></i> Bagikan
+          </button>
+        </div>
+      `;
+
+      document.title = `${kegiatan.judul} | EASA`;
+    }
+
+    // ============================================
+    // FUNGSI SHARE
+    // ============================================
+
+    function shareContent(title) {
+      const url = window.location.href;
+      const text = `📢 ${title}\n\nLihat kegiatan menarik dari EASA!`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: title,
+          text: text,
+          url: url,
+        })
+        .then(() => console.log('Berhasil dibagikan'))
+        .catch((error) => console.log('Error sharing:', error));
+      } else {
+        const shareText = `${text}\n\n${url}`;
+        navigator.clipboard.writeText(shareText)
+          .then(() => {
+            alert('✅ Link kegiatan telah disalin ke clipboard!');
+          })
+          .catch(() => {
+            prompt('Salin link berikut:', url);
+          });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadKegiatanDetail);
+  </script>
+</body>
+</html>

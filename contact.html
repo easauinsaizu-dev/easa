@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kontak | EASA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+  
+</head>
+<body>
+
+   <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" id="adminLogo">
+        <img src="assets/images/logo.png" alt="EASA Logo" class="navbar-logo">
+        EASA
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="navbar"></div>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <section class="banner">
+    <div class="banner-content">
+      <h1>Hubungi Kami</h1>
+      <p>Tetap terhubung dengan EASA melalui berbagai platform media sosial dan kontak resmi kami</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <h2 class="section-title">Media Partner & Sosial Media</h2>
+      <p class="section-subtitle">
+        Kami terbuka untuk kolaborasi, media partner, dan publikasi kegiatan kampus.  
+        Silakan hubungi kami melalui platform berikut untuk berbagai keperluan kerjasama.
+      </p>
+
+      <div class="contact-cards">
+        <!-- WhatsApp -->
+        <div class="contact-card">
+          <div class="contact-icon whatsapp-icon">
+            <i class="bi bi-whatsapp"></i>
+          </div>
+          <h3 class="contact-title">WhatsApp</h3>
+          <p class="contact-description">
+            Untuk keperluan media partner, kerjasama, atau pertanyaan khusus, 
+            hubungi kami melalui WhatsApp.
+          </p>
+          <a href="https://wa.me/6281385277154?text=Halo%20EASA!%20Saya%20tertarik%20menjadi%20media%20partner%20atau%20ingin%20bekerja%20sama." 
+             class="contact-btn" target="_blank">
+            <i class="bi bi-whatsapp"></i>Hubungi via WhatsApp
+          </a>
+        </div>
+
+        <!-- Instagram -->
+        <div class="contact-card">
+          <div class="contact-icon instagram-icon">
+            <i class="bi bi-instagram"></i>
+          </div>
+          <h3 class="contact-title">Instagram</h3>
+          <p class="contact-description">
+            Ikuti update terbaru kegiatan EASA, konten inspiratif, dan pengumuman 
+            penting melalui Instagram kami.
+          </p>
+          <a href="https://www.instagram.com/easa_uinsaizu" 
+             class="contact-btn" target="_blank">
+            <i class="bi bi-instagram"></i>@easa_uinsaizu
+          </a>
+        </div>
+
+        <!-- TikTok -->
+        <div class="contact-card">
+          <div class="contact-icon tiktok-icon">
+            <i class="bi bi-tiktok"></i>
+          </div>
+          <h3 class="contact-title">TikTok</h3>
+          <p class="contact-description">
+            Konten kreatif dan edukatif tentang bahasa Inggris dan Arab dalam 
+            format video yang menarik dan menghibur.
+          </p>
+          <a href="https://www.tiktok.com/@easa_uinsaizu" 
+             class="contact-btn" target="_blank">
+            <i class="bi bi-tiktok"></i>@easa_uinsaizu
+          </a>
+        </div>
+
+        <!-- YouTube -->
+        <div class="contact-card">
+          <div class="contact-icon youtube-icon">
+            <i class="bi bi-youtube"></i>
+          </div>
+          <h3 class="contact-title">YouTube</h3>
+          <p class="contact-description">
+            Dokumentasi kegiatan, tutorial bahasa, dan konten edukatif lainnya 
+            dalam format video yang lengkap.
+          </p>
+          <a href="https://www.youtube.com/@EASAUINSAIZUPURWOKERTO" 
+             class="contact-btn" target="_blank">
+            <i class="bi bi-youtube"></i>EASA UIN SAIZU
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Info Section -->
+  <section class="info-section">
+    <div class="container">
+      <h2 class="section-title">Informasi Kontak</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="bi bi-geo-alt"></i>
+          </div>
+          <div class="info-content">
+            <h4>Lokasi</h4>
+            <p>UIN Prof. K.H. Saifuddin Zuhri Purwokerto<br>Jl. Jend. A. Yani No. 40A, Purwokerto</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="bi bi-clock"></i>
+          </div>
+          <div class="info-content">
+            <h4>Jam Operasional</h4>
+            <p>Senin - Jumat<br>08:00 - 16:00 WIB</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="bi bi-envelope"></i>
+          </div>
+          <div class="info-content">
+            <h4>Email</h4>
+            <p>easa@uinsaizu.ac.id<br>Untuk informasi umum dan pertanyaan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <div id="footer"></div>
+
+<script>
+async function loadComponent(id, file) {
+    const response = await fetch(file);
+    const html = await response.text();
+    document.getElementById(id).innerHTML = html;
+
+    // Setelah navbar dimuat
+    if (id === "navbar") {
+        initNavbar();
+    }
+}
+
+// Navbar aktif
+function initNavbar() {
+    const current = location.pathname.split("/").pop();
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        if (link.getAttribute("href") === current) {
+            link.classList.add("active");
+        }
+    });
+
+   
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadComponent("navbar", "components/navbar.html");
+    loadComponent("footer", "components/footer.html");
+});
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Animate elements on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      // Animate contact cards
+      document.querySelectorAll('.contact-card').forEach((card, index) => {
+        card.style.transitionDelay = `${index * 0.15}s`;
+        observer.observe(card);
+      });
+
+      // Animate info items
+      document.querySelectorAll('.info-item').forEach((item, index) => {
+        item.style.transitionDelay = `${index * 0.1}s`;
+        observer.observe(item);
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

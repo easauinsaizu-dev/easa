@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "judul": "Pelantikan, Upgrading, dan Raker Pengurus UKM EASA",
+    "kategori": "Kegiatan",
+    "tanggal": "5 April 2026",
+    "lokasi": "GSC UIN Saizu Purwokerto",
+    "deskripsi": "Awal kepengurusan baru UKM EASA dengan pelantikan, upgrading, dan rapat kerja pengurus.",
+    "gambar": "assets/images/banner1.jpg"
+  },
+  {
+    "id": 2,
+    "judul": "Lantern EASA",
+    "kategori": "Kegiatan",
+    "tanggal": "7 Juni 2026",
+    "lokasi": "GSC UIN Saizu Purwokerto",
+    "deskripsi": "Perayaan Milad EASA ke-22 dengan berbagai perlombaan dan aktivitas.",
+    "gambar": "assets/images/Kegiatan/Lantern.jpeg"
+  },
+  {
+    "id": 3,
+    "judul": "Weekend Course",
+    "kategori": "Program",
+    "tanggal": "30 Mei 2026",
+    "lokasi": "Kampus UIN Saizu",
+    "deskripsi": "Pelatihan rutin yang ada di UKM EASA.",
+    "gambar": "assets/images/Kegiatan/WeekendCourse.jpg"
+  },
+  {
+    "id": 4,
+    "judul": "Big Competition",
+    "kategori": "Kompetisi",
+    "tanggal": "2025-11-15",
+    "lokasi": "UIN Saizu Purwokerto",
+    "deskripsi": "Pelaksanaan Big Competition EASA.",
+    "gambar": "assets/images/Kegiatan/Bigcom.jpeg"
+  },
+  {
+    "id": 5,
+    "judul": "Weekday Course",
+    "kategori": "Program",
+    "tanggal": "2025-07-22",
+    "lokasi": "UIN Saizu Purwokerto",
+    "deskripsi": "Pelatihan rutin yang ada di UKM EASA.",
+    "gambar": "assets/images/Kegiatan/WeekdayCourse.jpg"
+  },
+  {
+    "id": 6,
+    "judul": "Workshop",
+    "kategori": "Pelatihan",
+    "tanggal": "2025-08-20",
+    "lokasi": "Auditorium UIN Saizu",
+    "deskripsi": "Workshop pengembangan kemampuan anggota.",
+    "gambar": "assets/images/Kegiatan/Workshop.jpeg"
+  }
+]

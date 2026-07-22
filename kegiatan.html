@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Galeri & Kegiatan | EASA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lightbox Library (for image zoom) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+
+  <link href="assets/css/style.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #007bff;
+      --secondary-blue: #00c6ff;
+      --accent-yellow: #ffeb3b;
+      --light-bg: #f8fbff;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --hover-shadow: 0 20px 50px rgba(0, 123, 255, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light-bg);
+      overflow-x: hidden;
+    }
+
+    /* Main Section */
+    .main-section {
+      padding: 80px 0 100px;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 50px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      border-radius: 2px;
+    }
+
+    /* Tab Navigation */
+    .nav-tabs {
+      border-bottom: 3px solid #e9ecef;
+      margin-bottom: 50px;
+      justify-content: center;
+    }
+
+    .nav-tabs .nav-link {
+      color: #6c757d !important;
+      font-weight: 600;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      background-color: transparent;
+      margin: 0 10px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-tabs .nav-link:hover {
+      color: var(--primary-blue) !important;
+      background-color: rgba(0, 123, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .nav-tabs .nav-link.active {
+      color: white !important;
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Cards */
+    .card-item {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      border: none;
+      box-shadow: var(--card-shadow);
+      height: 100%;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .card-item.show {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .card-item:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .card-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: left;
+      z-index: 2;
+    }
+
+    .card-item:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card-item:hover .card-img {
+      transform: scale(1.05);
+    }
+
+    .card-body {
+      padding: 25px;
+    }
+
+    /* Kegiatan Card Specific */
+    .date-badge {
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+
+    .card-description {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .card-btn {
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .card-btn:hover {
+      background: linear-gradient(90deg, var(--secondary-blue), var(--primary-blue));
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      grid-column: 1 / -1;
+    }
+
+    .empty-icon {
+      font-size: 4rem;
+      color: var(--secondary-blue);
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      color: white;
+      padding: 50px 0 20px;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--accent-yellow);
+    }
+
+    footer .text-white:hover {
+      color: var(--accent-yellow) !important;
+      transform: translateY(-3px);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .banner h1 {
+        font-size: 2.8rem;
+      }
+      .banner p {
+        font-size: 1.1rem;
+      }
+      .main-section {
+        padding: 60px 0 70px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar-logo {
+        height: 35px;
+      }
+      .navbar-brand {
+        font-size: 1.2rem;
+      }
+
+      .banner {
+        min-height: 80vh;
+        padding: 120px 0 60px;
+        margin-top: 0;
+      }
+      .banner h1 {
+        font-size: 2.2rem;
+      }
+      .banner p {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 35px;
+      }
+
+      .card-img {
+        height: 220px;
+      }
+
+      .nav-tabs .nav-link {
+        padding: 12px 25px;
+        margin: 0 5px;
+        font-size: 0.9rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .card-body {
+        padding: 18px;
+      }
+      .card-title {
+        font-size: 1.05rem;
+      }
+      .card-description {
+        font-size: 0.85rem;
+      }
+      .card-btn {
+        font-size: 0.85rem;
+        padding: 8px 18px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .banner {
+        min-height: 70vh;
+        padding: 100px 0 40px;
+      }
+      .banner h1 {
+        font-size: 1.8rem;
+      }
+      .banner p {
+        font-size: 0.9rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+      }
+
+      .main-section {
+        padding: 40px 0 50px;
+      }
+
+      .nav-tabs {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+      .nav-tabs .nav-link {
+        width: 100%;
+        text-align: center;
+        margin: 0;
+        padding: 12px 20px;
+        border-radius: 12px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card-img {
+        height: 180px;
+      }
+      .card-body {
+        padding: 15px;
+      }
+      .card-title {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      .card-description {
+        font-size: 0.8rem;
+        margin-bottom: 15px;
+      }
+      .card-btn {
+        font-size: 0.8rem;
+        padding: 7px 16px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .date-badge {
+        font-size: 0.7rem;
+        padding: 5px 14px;
+      }
+
+      .scroll-indicator {
+        font-size: 1.5rem;
+        bottom: 15px;
+      }
+
+      footer {
+        padding: 30px 0 15px;
+      }
+      footer .d-flex {
+        gap: 12px !important;
+      }
+      footer .fs-4 {
+        font-size: 1.2rem !important;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .card-img {
+        height: 150px;
+      }
+      .card-title {
+        font-size: 0.9rem;
+      }
+      .card-body {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" id="adminLogo">
+        <img src="assets/images/logo.png" alt="EASA Logo" class="navbar-logo">
+        EASA
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="navbar"></div>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <section class="banner">
+    <div class="banner-content">
+      <h1>Galeri & Kegiatan EASA</h1>
+      <p>Rekam jejak perjalanan dan momen berharga bersama English Arabic Student Association</p>
+    </div>
+    <div class="scroll-indicator">
+      <i class="bi bi-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="main-section">
+    <div class="container">
+      <!-- Tab Navigation -->
+      <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="kegiatan-tab" data-bs-toggle="tab" data-bs-target="#kegiatan" type="button" role="tab">
+            <i class="bi bi-calendar-event me-2"></i>Kegiatan
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="galeri-tab" data-bs-toggle="tab" data-bs-target="#galeri" type="button" role="tab">
+            <i class="bi bi-images me-2"></i>Galeri Foto
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content" id="myTabContent">
+
+        <!-- Kegiatan Tab -->
+        <div class="tab-pane fade show active" id="kegiatan" role="tabpanel">
+          <h2 class="section-title">Kegiatan Terbaru</h2>
+
+          <div class="cards-grid" id="kegiatan-grid">
+            <div class="loading-state">
+              <div class="loading-spinner"></div>
+              <p class="text-muted">Memuat data kegiatan...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Galeri Foto Tab -->
+        <div class="tab-pane fade" id="galeri" role="tabpanel">
+          <h2 class="section-title">Koleksi Momen Kami</h2>
+
+          <div class="cards-grid" id="galeri-grid">
+            <div class="loading-state">
+              <div class="loading-spinner"></div>
+              <p class="text-muted">Memuat data galeri...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div id="footer"></div>
+
+<script>
+async function loadComponent(id, file) {
+    const response = await fetch(file);
+    const html = await response.text();
+    document.getElementById(id).innerHTML = html;
+
+    // Setelah navbar dimuat
+    if (id === "navbar") {
+        initNavbar();
+    }
+}
+
+// Navbar aktif
+function initNavbar() {
+    const current = location.pathname.split("/").pop();
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        if (link.getAttribute("href") === current) {
+            link.classList.add("active");
+        }
+    });
+
+   
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadComponent("navbar", "components/navbar.html");
+    loadComponent("footer", "components/footer.html");
+});
+</script>
+  <script>
+    // ============================================
+    // AMBIL DATA DARI FILE JSON
+    // ============================================
+
+    function renderKegiatan(data) {
+      const container = document.getElementById('kegiatan-grid');
+      let html = '';
+
+      if (!data || data.length === 0) {
+        html = `
+          <div class="empty-state">
+            <div class="empty-icon">
+              <i class="bi bi-calendar-x"></i>
+            </div>
+            <h3 class="text-primary mb-3">Belum Ada Kegiatan</h3>
+            <p class="text-muted mb-4">Kegiatan akan segera diumumkan.</p>
+          </div>
+        `;
+        container.innerHTML = html;
+        return;
+      }
+
+      data.forEach((item, index) => {
+        const tanggal = new Date(item.tanggal);
+        const tanggalFormatted = tanggal.toLocaleDateString('id-ID', {
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric'
+        });
+
+        html += `
+          <div class="card-item" style="transition-delay: ${index * 0.05}s">
+            <div class="position-relative overflow-hidden">
+              <img src="${item.gambar || item.gambar || 'https://picsum.photos/seed/' + item.id + '/400/250'}" 
+                   class="card-img"
+                   alt="${item.judul}"
+                   onerror="this.src='https://picsum.photos/seed/${item.id || index}/400/250'">
+              <div class="position-absolute top-0 start-0 p-3">
+                <span class="date-badge">
+                  <i class="bi bi-calendar3 me-1"></i>
+                  ${tanggalFormatted}
+                </span>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${item.judul}</h3>
+              <p class="card-description">
+                ${item.deskripsi && item.deskripsi.length > 120 ? item.deskripsi.substring(0, 120) + '...' : (item.deskripsi || '')}
+              </p>
+              <div class="text-center">
+                <a href="kegiatan_detail.html?id=${item.id}" class="card-btn">
+                  <i class="bi bi-eye me-1"></i>Detail Kegiatan
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      // Trigger animation
+      setTimeout(() => {
+        document.querySelectorAll('#kegiatan-grid .card-item').forEach(el => {
+          el.classList.add('show');
+        });
+      }, 100);
+    }
+
+    function renderGaleri(data) {
+      const container = document.getElementById('galeri-grid');
+      let html = '';
+
+      if (!data || data.length === 0) {
+        html = `
+          <div class="empty-state">
+            <div class="empty-icon">
+              <i class="bi bi-images"></i>
+            </div>
+            <h3 class="text-primary mb-3">Belum Ada Foto</h3>
+            <p class="text-muted mb-4">Galeri foto akan segera diisi.</p>
+          </div>
+        `;
+        container.innerHTML = html;
+        return;
+      }
+
+      data.forEach((item, index) => {
+        html += `
+          <div class="card-item" style="transition-delay: ${index * 0.05}s">
+            <div class="position-relative overflow-hidden">
+              <img src="${item.gambar}"
+     class="card-img"
+     alt="${item.judul}">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${item.judul}</h3>
+              <p class="card-description">${item.deskripsi || ''}</p>
+              <div class="text-center">
+                <a href="${item.gambar}" 
+                   class="card-btn"
+                   data-lightbox="galeri"
+                   data-title="${item.judul}">
+                  <i class="bi bi-zoom-in me-1"></i>Lihat Detail
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      // Trigger animation
+      setTimeout(() => {
+        document.querySelectorAll('#galeri-grid .card-item').forEach(el => {
+          el.classList.add('show');
+        });
+      }, 100);
+
+      // Re-inisialisasi lightbox
+      if (typeof lightbox !== 'undefined') {
+        lightbox.init();
+      }
+    }
+
+    function loadData() {
+      // Load Kegiatan
+      fetch('data/kegiatan.json')
+        .then(res => {
+          if (!res.ok) throw new Error('File kegiatan.json tidak ditemukan');
+          return res.json();
+        })
+        .then(data => {
+          renderKegiatan(data);
+        })
+        .catch(() => {
+          // Fallback: coba data dari lokasi lain
+          fetch('kegiatan.json')
+            .then(res => {
+              if (!res.ok) throw new Error('File tidak ditemukan');
+              return res.json();
+            })
+            .then(data => renderKegiatan(data))
+            .catch(() => {
+              renderKegiatan([]);
+            });
+        });
+
+      // Load Galeri
+      fetch('data/galeri.json')
+        .then(res => {
+          if (!res.ok) throw new Error('File galeri.json tidak ditemukan');
+          return res.json();
+        })
+        .then(data => {
+    const galeri = data.filter(item => item.gambar && item.gambar.trim() !== "");
+    renderGaleri(galeri);
+})
+        .catch(() => {
+          // Fallback: coba data dari lokasi lain
+          fetch('galeri.json')
+            .then(res => {
+              if (!res.ok) throw new Error('File tidak ditemukan');
+              return res.json();
+            })
+            .then(data => renderGaleri(data))
+            .catch(() => {
+              renderGaleri([]);
+            });
+        });
+    }
+
+    // ============================================
+    // EVENT HANDLERS
+    // ============================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load data
+      loadData();
+
+      // Lightbox configuration
+      if (typeof lightbox !== 'undefined') {
+        lightbox.option({
+          'resizeDuration': 200,
+          'wrapAround': true,
+          'albumLabel': "Gambar %1 dari %2"
+        });
+      }
+
+      // Tab change handler untuk animasi ulang
+      const tabs = document.querySelectorAll('button[data-bs-toggle="tab"]');
+      tabs.forEach(tab => {
+        tab.addEventListener('shown.bs.tab', function(event) {
+          const targetId = this.getAttribute('data-bs-target');
+          const grid = document.querySelector(`${targetId} .cards-grid`);
+          if (grid) {
+            const cards = grid.querySelectorAll('.card-item');
+            cards.forEach((card, index) => {
+              card.classList.remove('show');
+              card.style.transitionDelay = `${index * 0.05}s`;
+              setTimeout(() => {
+                card.classList.add('show');
+              }, 50);
+            });
+          }
+
+          // Re-init lightbox untuk galeri
+          if (targetId === '#galeri' && typeof lightbox !== 'undefined') {
+            setTimeout(() => {
+              lightbox.init();
+            }, 300);
+          }
+
+          // Smooth scroll ke tab content
+          setTimeout(() => {
+            const tabContent = document.querySelector('.tab-content');
+            if (tabContent) {
+              window.scrollTo({
+                top: tabContent.offsetTop - 80,
+                behavior: 'smooth'
+              });
+            }
+          }, 200);
+        });
+      });
+
+      // URL hash handling
+      const hash = window.location.hash;
+      if (hash === '#galeri') {
+        const tab = new bootstrap.Tab(document.querySelector('#galeri-tab'));
+        tab.show();
+      }
+
+      // Add hover effect
+      document.addEventListener('mouseover', function(e) {
+        const card = e.target.closest('.card-item');
+        if (card) {
+          card.style.zIndex = '10';
+        }
+      });
+
+      document.addEventListener('mouseout', function(e) {
+        const card = e.target.closest('.card-item');
+        if (card) {
+          setTimeout(() => {
+            card.style.zIndex = '1';
+          }, 300);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

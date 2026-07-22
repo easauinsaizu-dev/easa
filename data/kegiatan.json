@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "judul": "Pelantikan, Upgrading, dan Raker Pengurus UKM EASA",
+    "tanggal": "5 April 2026",
+    "deskripsi": "Pelantikan, Upgrading, dan Rapat Kerja merupakan rangkaian kegiatan yang menandai dimulainya kepengurusan baru UKM EASA. Kegiatan ini dilaksanakan di <strong>Gedung Student Center UIN Prof. K.H. Saifuddin Zuhri (UIN Saizu) Purwokerto</strong> dan diikuti oleh seluruh pengurus periode baru.\n\nAcara diawali dengan <strong>prosesi pelantikan</strong> sebagai simbol pengesahan dan amanah bagi para pengurus untuk menjalankan tugas serta tanggung jawab organisasi. Selanjutnya, kegiatan <strong>upgrading</strong> dilaksanakan untuk meningkatkan wawasan, keterampilan, dan pemahaman pengurus mengenai kepemimpinan, kerja sama tim, serta tugas setiap divisi agar mampu menjalankan organisasi secara optimal.\n\nRangkaian kegiatan ditutup dengan <strong>Rapat Kerja (Raker)</strong> yang membahas penyusunan program kerja dan strategi organisasi selama satu periode kepengurusan. Melalui kegiatan ini, diharapkan seluruh pengurus memiliki komitmen, semangat kolaborasi, dan perencanaan yang matang dalam mewujudkan program kerja yang bermanfaat bagi anggota maupun lingkungan kampus UIN Saizu.",
+    "gambar": "assets/images/banner1.jpg"
+  },
+  {
+    "id": 2,
+    "judul": "Lantern EASA",
+    "tanggal": "7 Juni 2026",
+    "deskripsi": "Dalam rangka memperingati <strong>Milad English Arabic Student Association (EASA) ke-22</strong>, UKM EASA menyelenggarakan <strong>Lantern EASA 2026</strong> pada <strong>7 Juni 2026</strong> yang bertempat di <strong>Gedung Student Center UIN Prof. K.H. Saifuddin Zuhri (UIN Saizu) Purwokerto</strong>. Kegiatan ini menjadi momentum untuk merayakan perjalanan EASA sekaligus mempererat kebersamaan antar mahasiswa di lingkungan UIN Saizu. Lantern EASA menghadirkan berbagai <strong>perlombaan tingkat UIN Saizu</strong> yang diikuti oleh mahasiswa dari berbagai fakultas dan program studi. Kegiatan ini bertujuan menjadi wadah untuk mengembangkan bakat, kreativitas, serta kemampuan peserta, sekaligus menumbuhkan semangat sportivitas dan kompetisi yang sehat. Melalui penyelenggaraan <strong>Lantern EASA 2026</strong>, diharapkan semangat kebersamaan, prestasi, dan kolaborasi dapat terus tumbuh di kalangan mahasiswa. Perayaan Milad EASA ke-22 ini juga menjadi bukti komitmen organisasi dalam menghadirkan kegiatan yang bermanfaat, inspiratif, dan memberikan dampak positif bagi civitas akademika UIN Saizu.",
+    "gambar": "assets/images/Kegiatan/Lantern.jpeg"
+  },
+  {
+    "id": 3,
+    "judul": "Weekend Course",
+    "tanggal": "Setiap Sabtu",
+    "deskripsi": "Weekend Course merupakan <strong>program rutin UKM EASA</strong> yang diselenggarakan setiap hari <strong>Sabtu</strong> sebagai wadah bagi mahasiswa untuk meningkatkan kemampuan <strong>bahasa Inggris dan bahasa Arab</strong>. Kegiatan ini diikuti oleh anggota EASA maupun mahasiswa yang ingin mengembangkan kemampuan berbahasa dalam suasana belajar yang interaktif dan menyenangkan.\n\nSetiap pertemuan menghadirkan berbagai materi dan aktivitas, seperti <strong>speaking, vocabulary, grammar, public speaking, discussion, games,</strong> serta praktik percakapan yang bertujuan meningkatkan kepercayaan diri peserta dalam menggunakan bahasa asing.\n\nMelalui Weekend Course, EASA berharap dapat menciptakan lingkungan belajar yang aktif, mendukung pengembangan kemampuan bahasa, serta mempererat kebersamaan antaranggota dan peserta di lingkungan UIN Saizu.",
+    "gambar": "assets/images/Kegiatan/WeekendCourse.jpg"
+  },
+  {
+    "id": 4,
+    "judul": "Weekday Course",
+    "tanggal": "Setiap Selasa & Kamis",
+    "deskripsi": "Weekday Course merupakan <strong>program pembelajaran rutin UKM EASA</strong> yang diselenggarakan setiap <strong>Selasa dan Kamis</strong>. Kegiatan ini bertujuan untuk meningkatkan kemampuan <strong>bahasa Inggris dan bahasa Arab</strong> melalui proses belajar yang interaktif, terarah, dan menyenangkan.\n\nDalam setiap pertemuan, peserta mengikuti berbagai materi seperti <strong>speaking, listening, reading, writing, grammar, vocabulary</strong>, serta praktik percakapan yang dipandu oleh tutor. Selain memperdalam kemampuan berbahasa, kegiatan ini juga menjadi wadah bagi peserta untuk melatih kepercayaan diri dalam berkomunikasi menggunakan bahasa asing.\n\nMelalui <strong>Weekday Course</strong>, UKM EASA berharap dapat menciptakan lingkungan belajar yang aktif, kolaboratif, dan mendukung pengembangan potensi mahasiswa UIN Saizu dalam bidang bahasa Inggris dan bahasa Arab.",
+    "gambar": "assets/images/Kegiatan/WeekdayCourse.jpg"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "kategori": "Arabic",
+    "judul": "Bab Hal & Tamyiz",
+    "deskripsi": "Materi yang membahas konsep Hal dan Tamyiz dalam tata bahasa Arab beserta fungsi, kaidah, dan contoh penggunaannya dalam kalimat.",
+    "file": "assets/PDF/bab-hal&tamyiz.pdf"
+  },
+  {
+    "id": 2,
+    "kategori": "Arabic",
+    "judul": "Bab Dzorof, Zamaan, dan Makan",
+    "deskripsi": "Materi mengenai Dzorof Zamaan dan Dzorof Makan yang menjelaskan keterangan waktu dan tempat dalam bahasa Arab disertai contoh penerapannya.",
+    "file": "assets/PDF/Bab-Dzorof-Zaman-dan-Makan.pdf"
+  },
+  {
+    "id": 3,
+    "kategori": "Arabic",
+    "judul": "Maf'ul Bih & Mutlaq",
+    "deskripsi": "Materi yang menjelaskan pengertian, fungsi, serta perbedaan Maf'ul Bih dan Maf'ul Mutlaq lengkap dengan contoh kalimat dan latihan.",
+    "file": "assets/PDF/maf'ul bih & mutlaq.pdf"
+  },
+
+
+  {
+    "id": 4,
+    "kategori": "English",
+    "judul": "Word Stress",
+    "deskripsi": "Materi yang membahas penekanan suku kata dalam bahasa Inggris untuk meningkatkan pelafalan dan kejelasan berbicara.",
+    "file": "assets/PDF/word stress.pdf"
+  },
+  {
+    "id": 5,
+    "kategori": "English",
+    "judul": "Social Vibe and Slang",
+    "deskripsi": "Materi yang membahas nuansa sosial dan slangs dalam bahasa Inggris untuk memahami penggunaan sehari-hari.",
+    "file": "assets/PDF/social vibe and slang.pdf"
+  },
+  {
+    "id": 6,
+    "kategori": "English",
+    "judul": "Final Project and Showcase",
+    "deskripsi": "Materi yang membahas tentang proyek akhir dan showcase sebagai bentuk evaluasi kemampuan bahasa Inggris peserta melalui presentasi dan demonstrasi.",
+    "file": "assets/PDF/final project and showcase.pdf"
+  }
+]
