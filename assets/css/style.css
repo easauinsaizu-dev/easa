@@ -799,10 +799,15 @@ body {
 }
 
 .tentang-content {
-  font-size: 1.1rem;
+  font-size: 1rem;
   line-height: 1.8;
-  color: #555;
+  color: #34495e;
   text-align: justify;
+}
+
+.tentang-content p {
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
 .tentang-image {
@@ -1405,10 +1410,37 @@ footer .text-white:hover {
     width: 16px;
     height: 16px;
   }
+
+  .tentang-content p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.tentang-content .display-6 {
+  font-size: 2rem !important;
+}
+
+.tentang-content .text-muted {
+  font-size: 0.85rem;
+}
+
 }
 
 /* Mobile Kecil */
 @media (max-width: 576px) {
+
+  .tentang-content p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.tentang-content .display-6 {
+  font-size: 1.6rem !important;
+}
+
+.tentang-content .text-muted {
+  font-size: 0.75rem;
+}
   .hero, .banner {
     min-height: 70vh;
     height: 70vh;
