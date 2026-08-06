@@ -107,6 +107,16 @@ body {
   box-shadow: 0 5px 15px rgba(255, 213, 79, 0.3) !important;
 }
 
+.history-text{
+    text-align: justify;
+    line-height: 1.9;
+    font-size: 1.05rem;
+    color: #555;
+}
+
+.history-text p{
+    margin-bottom: 1.5rem;
+}
 /* Navbar collapse - mobile */
 @media (max-width: 991px) {
   .navbar-collapse {
