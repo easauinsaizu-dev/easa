@@ -1,0 +1,39 @@
+[[redirects]]
+from = "/Beranda"
+to = "/index.html"
+status = 200
+
+[[redirects]]
+from = "/Profil"
+to = "/profil.html"
+status = 200
+
+[[redirects]]
+from = "/division"
+to = "/division.html"
+status = 200
+
+[[redirects]]
+from = "/Materi"
+to = "/materi.html"
+status = 200
+
+[[redirects]]
+from = "/Kegiatan"
+to = "/kegiatan.html"
+status = 200
+
+[[redirects]]
+from = "/Contact"
+to = "/contact.html"
+status = 200
+
+[[redirects]]
+from = "/DetailKegiatan"
+to = "/kegiatan_detail.html"
+status = 200
+
+[[redirects]]
+from = "/DetailMateri"
+to = "/materi_detail.html"
+status = 200
