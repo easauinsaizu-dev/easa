@@ -477,8 +477,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <!-- Breadcrumb Navigation -->
         <nav class="breadcrumb-nav">
           <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
-            <li class="breadcrumb-item"><a href="kegiatan.html"><i class="bi bi-images me-1"></i>Kegiatan</a></li>
+            <li class="breadcrumb-item"><a href="/Beranda"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
+            <li class="breadcrumb-item"><a href="/Kegiatan"><i class="bi bi-images me-1"></i>Kegiatan</a></li>
             <li class="breadcrumb-item active" aria-current="page">${kegiatan.judul}</li>
           </ol>
         </nav>
@@ -524,7 +524,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <!-- Action Buttons -->
         <div class="action-buttons">
-          <a href="kegiatan.html" class="btn-back-list">
+          <a href="/Kegiatan" class="btn-back-list">
             <i class="bi bi-arrow-left"></i> Kembali
           </a>
           <button class="btn-share" onclick="shareContent('${kegiatan.judul}')">

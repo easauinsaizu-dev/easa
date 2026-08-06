@@ -521,7 +521,11 @@ async function loadComponent(id, file) {
 
 // Navbar aktif
 function initNavbar() {
-    const current = location.pathname.split("/").pop();
+  let current = window.location.pathname;
+
+  if (current.length > 1 && current.endsWith("/")) {
+    current = current.slice(0, -1);
+  }
 
     document.querySelectorAll(".nav-link").forEach(link => {
         if (link.getAttribute("href") === current) {
@@ -588,7 +592,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ${item.deskripsi && item.deskripsi.length > 120 ? item.deskripsi.substring(0, 120) + '...' : (item.deskripsi || '')}
               </p>
               <div class="text-center">
-                <a href="kegiatan_detail.html?id=${item.id}" class="card-btn">
+                <a href="/DetailKegiatan?id=${item.id}" class="card-btn">
                   <i class="bi bi-eye me-1"></i>Detail Kegiatan
                 </a>
               </div>

@@ -168,15 +168,23 @@ async function loadComponent(id, file) {
 
 // Navbar aktif
 function initNavbar() {
-    const current = location.pathname.split("/").pop();
+  let current = window.location.pathname;
 
-    document.querySelectorAll(".nav-link").forEach(link => {
-        if (link.getAttribute("href") === current) {
-            link.classList.add("active");
-        }
-    });
+  if (current.length > 1 && current.endsWith("/")) {
+    current = current.slice(0, -1);
+  }
 
-   
+  document.querySelectorAll(".nav-link").forEach(link => {
+    let href = link.getAttribute("href");
+
+    if (href.length > 1 && href.endsWith("/")) {
+      href = href.slice(0, -1);
+    }
+
+    if (href === current) {
+      link.classList.add("active");
+    }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
