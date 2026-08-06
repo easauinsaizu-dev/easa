@@ -27,6 +27,23 @@ body {
   font-family: 'Poppins', sans-serif;
   background-color: var(--light-bg);
   overflow-x: hidden;
+  font-size: 16px;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+h1 { font-size: 2.5rem; line-height: 1.2; }
+h2 { font-size: 2rem; line-height: 1.25; }
+h3 { font-size: 1.6rem; line-height: 1.3; }
+h4 { font-size: 1.3rem; line-height: 1.35; }
+h5 { font-size: 1.1rem; line-height: 1.4; }
+h6 { font-size: 1rem; line-height: 1.4; }
+
+p, li, span, a, label, input, textarea, select, button {
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 /* ============================================
@@ -106,15 +123,16 @@ body {
   box-shadow: 0 5px 15px rgba(255, 213, 79, 0.3) !important;
 }
 
-.history-text{
-    text-align: justify;
-    line-height: 1.9;
-    color: #555;
+.history-text {
+  text-align: justify;
+  line-height: 1.9;
+  color: #555;
 }
 
-.history-text p{
-    margin-bottom: 1.5rem;
+.history-text p {
+  margin-bottom: 1.5rem;
 }
+
 /* Navbar collapse - mobile */
 @media (max-width: 991px) {
   .navbar-collapse {
@@ -147,7 +165,7 @@ body {
 }
 
 /* ============================================
-   HERO / BANNER - FULL LAYAR
+   HERO / BANNER
    ============================================ */
 .hero,
 .banner {
@@ -162,7 +180,6 @@ body {
   text-align: center;
   color: white;
   position: relative;
-  /* HAPUS margin-top: -76px; */
 }
 
 .hero-content,
@@ -230,29 +247,7 @@ body {
     transform: translateY(-5px) translateX(-50%);
   }
 }
-/* ============================================
-   TYPOGRAPHY
-   ============================================ */
 
-h1 { font-size: 2.5rem; line-height: 1.2; }
-h2 { font-size: 2rem; line-height: 1.25; }
-h3 { font-size: 1.6rem; line-height: 1.3; }
-h4 { font-size: 1.3rem; line-height: 1.35; }
-h5 { font-size: 1.1rem; line-height: 1.4; }
-h6 { font-size: 1rem; line-height: 1.4; }
-
-p,
-li,
-span,
-a,
-label,
-input,
-textarea,
-select,
-button {
-  font-size: 1rem;
-  line-height: 1.7;
-}
 /* ============================================
    SECTION TITLES
    ============================================ */
@@ -340,6 +335,159 @@ button {
 .materi-card:hover::before,
 .kegiatan-card:hover::before {
   transform: scaleX(1);
+}
+
+/* ============================================
+   TENTANG / SEJARAH SECTION
+   ============================================ */
+.tentang-section,
+.sejarah-section,
+.contact-section,
+.materi-section,
+.divisi-section,
+.kegiatan-section,
+.struktur-section,
+.nilai-section {
+  padding: 80px 0;
+  position: relative;
+}
+
+.tentang-section::before,
+.sejarah-section::before,
+.contact-section::before,
+.materi-section::before,
+.divisi-section::before,
+.struktur-section::before,
+.nilai-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+}
+
+.tentang-content {
+  color: #34495e;
+  text-align: justify;
+}
+
+.tentang-content p {
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.tentang-image {
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform 0.5s ease;
+}
+
+.tentang-image:hover {
+  transform: scale(1.02);
+}
+
+.tentang-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================
+   KEGIATAN CARDS
+   ============================================ */
+.kegiatan-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  border: none;
+  box-shadow: var(--card-shadow);
+  height: 100%;
+}
+
+.kegiatan-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--hover-shadow);
+}
+
+.kegiatan-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.kegiatan-card:hover::before {
+  transform: scaleX(1);
+}
+
+.kegiatan-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.kegiatan-card:hover .kegiatan-img {
+  transform: scale(1.05);
+}
+
+.kegiatan-date {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.kegiatan-content {
+  padding: 25px;
+}
+
+.kegiatan-title {
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 15px;
+}
+
+.kegiatan-description {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.kegiatan-btn {
+  background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.kegiatan-btn:hover {
+  background: linear-gradient(90deg, var(--secondary-blue), var(--primary-blue));
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
 }
 
 /* ============================================
@@ -631,7 +779,7 @@ button {
 }
 
 /* ============================================
-   DIVISI HEADER (Struktur)
+   DIVISI HEADER
    ============================================ */
 .divisi-header {
   background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
@@ -670,7 +818,7 @@ button {
 }
 
 /* ============================================
-   KATEGORI HEADER (Materi)
+   KATEGORI HEADER
    ============================================ */
 .kategori-header {
   background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
@@ -706,7 +854,7 @@ button {
 }
 
 /* ============================================
-   INFO SECTION (Kontak)
+   INFO SECTION
    ============================================ */
 .info-section {
   background: linear-gradient(135deg, #f8fbff, #e6f2ff);
@@ -761,64 +909,6 @@ button {
 }
 
 /* ============================================
-   SEJARAH / TENTANG SECTION
-   ============================================ */
-.sejarah-section,
-.tentang-section,
-.contact-section,
-.materi-section,
-.divisi-section,
-.kegiatan-section,
-.struktur-section,
-.nilai-section {
-  padding: 80px 0;
-  position: relative;
-}
-
-.sejarah-section::before,
-.tentang-section::before,
-.contact-section::before,
-.materi-section::before,
-.divisi-section::before,
-.struktur-section::before,
-.nilai-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
-}
-
-.tentang-content {
-  line-height: 1.8;
-  color: #34495e;
-  text-align: justify;
-}
-
-.tentang-content p {
-  line-height: 1.8;
-}
-
-.tentang-image {
-  border-radius: 20px;
-  box-shadow: var(--card-shadow);
-  overflow: hidden;
-  transition: transform 0.5s ease;
-}
-
-.tentang-image:hover {
-  transform: scale(1.02);
-}
-
-.tentang-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ============================================
    TIMELINE MARKER
    ============================================ */
 .timeline-marker {
@@ -868,101 +958,6 @@ button {
   color: var(--primary-blue);
   font-weight: 700;
   margin-bottom: 15px;
-}
-
-/* ============================================
-   KEGIATAN CARDS
-   ============================================ */
-.kegiatan-card {
-  background: white;
-  border-radius: 20px;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  border: none;
-  box-shadow: var(--card-shadow);
-  height: 100%;
-}
-
-.kegiatan-card:hover {
-  transform: translateY(-10px);
-  box-shadow: var(--hover-shadow);
-}
-
-.kegiatan-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
-  transform: scaleX(0);
-  transition: transform 0.3s ease;
-}
-
-.kegiatan-card:hover::before {
-  transform: scaleX(1);
-}
-
-.kegiatan-img {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.kegiatan-card:hover .kegiatan-img {
-  transform: scale(1.05);
-}
-
-.kegiatan-date {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
-  color: white;
-  padding: 8px 15px;
-  border-radius: 20px;
-  font-weight: 600;
-  z-index: 1;
-}
-
-.kegiatan-content {
-  padding: 25px;
-}
-
-.kegiatan-title {
-  font-weight: 700;
-  color: var(--primary-blue);
-  margin-bottom: 15px;
-}
-
-.kegiatan-description {
-  color: #666;
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.kegiatan-btn {
-  background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
-  color: white;
-  border: none;
-  padding: 10px 25px;
-  border-radius: 50px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.3s ease;
-  text-decoration: none;
-}
-
-.kegiatan-btn:hover {
-  background: linear-gradient(90deg, var(--secondary-blue), var(--primary-blue));
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
 }
 
 /* ============================================
@@ -1158,29 +1153,6 @@ footer .text-white:hover {
 }
 
 /* ============================================
-   GLOBAL FONT SIZE
-   ============================================ */
-
-/* Desktop */
-body {
-  font-size: 16px;
-}
-
-/* Tablet */
-@media (max-width: 992px) {
-  body {
-    font-size: 15px;
-  }
-}
-
-/* HP */
-@media (max-width: 576px) {
-  body {
-    font-size: 14px;
-  }
-}
-
-/* ============================================
    RESPONSIVE
    ============================================ */
 
@@ -1197,8 +1169,12 @@ body {
 }
 
 @media (max-width: 992px) {
-  .sejarah-section,
+  body {
+    font-size: 15px;
+  }
+  
   .tentang-section,
+  .sejarah-section,
   .contact-section,
   .materi-section,
   .divisi-section,
@@ -1230,6 +1206,10 @@ body {
 }
 
 @media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  
   .navbar-logo {
     height: 35px;
   }
@@ -1242,6 +1222,14 @@ body {
     height: 80vh;
     padding: 100px 0 40px;
   }
+  
+  .hero h1, .banner h1 {
+    font-size: 2.2rem;
+  }
+  .hero p, .banner p {
+    font-size: 0.95rem;
+  }
+  
   .btn-hero {
     width: 100%;
     justify-content: center;
@@ -1249,6 +1237,7 @@ body {
   }
 
   .section-title {
+    font-size: 1.8rem;
     margin-bottom: 35px;
   }
   .section-subtitle {
@@ -1283,6 +1272,9 @@ body {
     height: 65px;
     margin-bottom: 18px;
   }
+  .contact-title {
+    font-size: 1.05rem;
+  }
 
   .info-item {
     padding: 25px 18px;
@@ -1295,19 +1287,31 @@ body {
   .member-card {
     padding: 18px 10px 15px;
   }
+  .member-name {
+    font-size: 0.95rem;
+  }
 
   .divisi-header {
     padding: 18px 20px;
     margin: 25px 0 18px;
+  }
+  .divisi-header h3 {
+    font-size: 1.2rem;
   }
 
   .kategori-header {
     padding: 15px 20px;
     margin: 30px 0 20px;
   }
+  .kategori-header h3 {
+    font-size: 1.2rem;
+  }
 
   .divisi-card {
     padding: 28px 20px 25px;
+  }
+  .divisi-card h4 {
+    font-size: 1.15rem;
   }
   .divisi-icon {
     width: 65px;
@@ -1317,9 +1321,15 @@ body {
   .materi-card {
     padding: 25px 18px 20px;
   }
+  .materi-card h5 {
+    font-size: 1rem;
+  }
 
   .kegiatan-img {
     height: 220px;
+  }
+  .kegiatan-title {
+    font-size: 1.1rem;
   }
 
   .nilai-card {
@@ -1348,21 +1358,33 @@ body {
 
 /* Mobile Kecil */
 @media (max-width: 576px) {
+  body {
+    font-size: 14px;
+  }
+  
   .hero, .banner {
     min-height: 70vh;
     height: 70vh;
     padding: 80px 0 30px;
   }
+  .hero h1, .banner h1 {
+    font-size: 1.8rem;
+  }
+  .hero p, .banner p {
+    font-size: 0.9rem;
+  }
 
   .section-title {
+    font-size: 1.5rem;
     margin-bottom: 25px;
   }
   .section-subtitle {
+    font-size: 0.9rem;
     margin-bottom: 25px;
   }
 
-  .sejarah-section,
   .tentang-section,
+  .sejarah-section,
   .contact-section,
   .materi-section,
   .divisi-section,
@@ -1418,6 +1440,9 @@ body {
     height: 60px;
     margin-bottom: 15px;
   }
+  .contact-title {
+    font-size: 1rem;
+  }
 
   .info-item {
     padding: 20px 15px;
@@ -1428,11 +1453,17 @@ body {
     width: 80px;
     height: 80px;
   }
+  .member-name {
+    font-size: 0.85rem;
+  }
 
   .divisi-header {
     padding: 14px 15px;
     margin: 20px 0 14px;
     border-radius: 14px;
+  }
+  .divisi-header h3 {
+    font-size: 1.05rem;
   }
 
   .kategori-header {
@@ -1440,10 +1471,16 @@ body {
     margin: 25px 0 15px;
     border-radius: 14px;
   }
+  .kategori-header h3 {
+    font-size: 1.05rem;
+  }
 
   .divisi-card {
     padding: 22px 16px 20px;
     border-radius: 16px;
+  }
+  .divisi-card h4 {
+    font-size: 1.05rem;
   }
   .divisi-icon {
     width: 55px;
@@ -1460,7 +1497,11 @@ body {
     border-radius: 16px;
   }
   .materi-icon {
+    font-size: 3rem;
     margin-bottom: 10px;
+  }
+  .materi-card h5 {
+    font-size: 0.95rem;
   }
   .materi-card .materi-size {
     margin-bottom: 14px;
@@ -1469,6 +1510,7 @@ body {
     gap: 8px;
   }
   .materi-card .btn-group-materi .btn {
+    font-size: 0.8rem;
     padding: 5px 12px;
     border-radius: 30px;
   }
@@ -1478,34 +1520,34 @@ body {
     overflow: hidden;
   }
   .kegiatan-img {
-    height: 85px;
+    height: 200px;
   }
   .kegiatan-date {
-    top: 5px;
-    left: 5px;
-    padding: 2px 6px;
+    top: 10px;
+    left: 10px;
+    padding: 4px 12px;
+    font-size: 0.7rem;
   }
   .kegiatan-content {
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
+    padding: 15px;
   }
   .kegiatan-title {
-    line-height: 1.25;
-    min-height: 36px;
-    margin-bottom: 6px;
+    font-size: 1rem;
+    margin-bottom: 8px;
   }
   .kegiatan-description {
-    display: none;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .kegiatan-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    font-size: 0.85rem;
+    padding: 8px 20px;
     width: 100%;
-    padding: 5px;
-    border-radius: 6px;
-    gap: 3px;
+    justify-content: center;
   }
 
   .nilai-card {
@@ -1515,6 +1557,9 @@ body {
     width: 48px;
     height: 48px;
     margin-bottom: 15px;
+  }
+  .nilai-card h5 {
+    font-size: 1rem;
   }
 
   .nav-tabs {
@@ -1528,6 +1573,7 @@ body {
     margin: 0;
     padding: 12px 20px;
     border-radius: 12px;
+    font-size: 0.9rem;
   }
 
   .cta-section {
@@ -1535,8 +1581,15 @@ body {
     padding: 40px 20px;
     border-radius: 20px;
   }
+  .cta-title {
+    font-size: 1.5rem;
+  }
+  .cta-text {
+    font-size: 0.9rem;
+  }
 
   .scroll-indicator {
+    font-size: 1.5rem;
     bottom: 15px;
   }
 
@@ -1557,6 +1610,9 @@ body {
   .member-img {
     width: 70px;
     height: 70px;
+  }
+  .member-name {
+    font-size: 0.8rem;
   }
   .card-img,
   .kegiatan-img {
@@ -1581,51 +1637,7 @@ body {
   padding: 10px 0;
 }
 
-/* Cards Grid untuk Kegiatan & Galeri */
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
 /* Card Kegiatan */
-.kegiatan-card {
-  background: white;
-  border-radius: 20px;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  border: none;
-  box-shadow: var(--card-shadow);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.kegiatan-card:hover {
-  transform: translateY(-10px);
-  box-shadow: var(--hover-shadow);
-}
-
-.kegiatan-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
-  transform: scaleX(0);
-  transition: transform 0.3s ease;
-  z-index: 2;
-}
-
-.kegiatan-card:hover::before {
-  transform: scaleX(1);
-}
-
 .kegiatan-card .card-img-top {
   width: 100%;
   height: 250px;
@@ -1706,49 +1718,7 @@ body {
   width: 100%;
 }
 
-/* Empty State */
-.empty-state {
-  text-align: center;
-  padding: 80px 20px;
-  background: white;
-  border-radius: 20px;
-  box-shadow: var(--card-shadow);
-  grid-column: 1 / -1;
-}
-
-.empty-state .empty-icon {
-  color: var(--secondary-blue);
-  margin-bottom: 20px;
-}
-
-.empty-state h3 {
-  color: var(--primary-blue);
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.empty-state p {
-  color: #666;
-}
-
-/* Loading State */
-.loading-state {
-  text-align: center;
-  padding: 80px 20px;
-  grid-column: 1 / -1;
-}
-
-.loading-state .spinner-border {
-  width: 3rem;
-  height: 3rem;
-  color: var(--primary-blue);
-  margin-bottom: 20px;
-}
-
-/* ============================================
-   RESPONSIVE KEGIATAN
-   ============================================ */
-
+/* Responsive Kegiatan */
 @media (max-width: 992px) {
   .cards-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1771,23 +1741,22 @@ body {
     padding: 18px;
   }
 
+  .kegiatan-card .card-title {
+    font-size: 1.05rem;
+  }
   .kegiatan-card .card-text {
+    font-size: 0.85rem;
     margin-bottom: 15px;
   }
-
   .kegiatan-card .btn-kegiatan {
+    font-size: 0.85rem;
     padding: 8px 18px;
   }
-
   .kegiatan-card .date-badge {
+    font-size: 0.7rem;
     padding: 5px 12px;
     top: 12px;
     left: 12px;
-  }
-
-  .nav-tabs .nav-link {
-    padding: 10px 20px;
-    margin: 0 5px;
   }
 }
 
@@ -1807,24 +1776,25 @@ body {
   }
 
   .kegiatan-card .card-title {
+    font-size: 1rem;
     margin-bottom: 8px;
   }
-
   .kegiatan-card .card-text {
+    font-size: 0.85rem;
     margin-bottom: 12px;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-
   .kegiatan-card .btn-kegiatan {
+    font-size: 0.8rem;
     padding: 7px 16px;
     width: 100%;
     justify-content: center;
   }
-
   .kegiatan-card .date-badge {
+    font-size: 0.65rem;
     padding: 4px 10px;
     top: 10px;
     left: 10px;
@@ -1835,13 +1805,13 @@ body {
     gap: 8px;
     margin-bottom: 25px;
   }
-
   .nav-tabs .nav-link {
     width: 100%;
     text-align: center;
     margin: 0;
     padding: 12px 20px;
     border-radius: 12px;
+    font-size: 0.9rem;
   }
 
   .tab-pane {
