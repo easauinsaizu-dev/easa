@@ -1,10 +1,10 @@
 [[redirects]]
-from = "/Beranda"
+from = "/beranda"
 to = "/index.html"
 status = 200
 
 [[redirects]]
-from = "/Profil"
+from = "/profil"
 to = "/profil.html"
 status = 200
 
@@ -14,26 +14,21 @@ to = "/division.html"
 status = 200
 
 [[redirects]]
-from = "/Materi"
+from = "/materi"
 to = "/materi.html"
 status = 200
 
 [[redirects]]
-from = "/Kegiatan"
+from = "/kegiatan"
 to = "/kegiatan.html"
 status = 200
 
 [[redirects]]
-from = "/Contact"
+from = "/contact"
 to = "/contact.html"
 status = 200
 
 [[redirects]]
-from = "/DetailKegiatan"
+from = "/detailkegiatan"
 to = "/kegiatan_detail.html"
-status = 200
-
-[[redirects]]
-from = "/DetailMateri"
-to = "/materi_detail.html"
 status = 200
