@@ -6,8 +6,8 @@
   --secondary-blue: #00c6ff;
   --accent-yellow: #ffeb3b;
   --light-bg: #f8fbff;
-  --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-  --hover-shadow:0 10px 25px rgba(0,123,255,.12);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --hover-shadow: 0 20px 50px rgba(0, 123, 255, 0.15);
 }
 
 /* ============================================
@@ -29,9 +29,6 @@ body {
   overflow-x: hidden;
 }
 
-.container{
-    max-width:1140px;
-}
 /* ============================================
    NAVBAR
    ============================================ */
@@ -40,10 +37,7 @@ body {
   box-shadow: 0 4px 20px rgba(0, 123, 255, 0.15);
   padding: 8px 0;
   z-index: 1050;
-  backdrop-filter: blur(12px);
-
 }
-
 
 .navbar-brand {
   font-weight: 700;
@@ -113,10 +107,6 @@ body {
   box-shadow: 0 5px 15px rgba(255, 213, 79, 0.3) !important;
 }
 
-.tentang-section .container {
-    padding-inline: 24px;
-}
-
 /* Navbar collapse - mobile */
 @media (max-width: 991px) {
   .navbar-collapse {
@@ -153,9 +143,9 @@ body {
    ============================================ */
 .hero,
 .banner {
-  min-height: 72vh;
-  padding: 110px 20px 50px;
-  height: 72vh;
+  min-height: 100vh;
+  height: 100vh;
+  padding: 100px 0 60px;
   background: linear-gradient(rgba(0, 123, 255, 0.85), rgba(0, 198, 255, 0.85)),
     url('../images/banner1.jpg') center/cover no-repeat;
   display: flex;
@@ -179,17 +169,15 @@ body {
 .hero h1,
 .banner h1 {
   font-weight: 800;
-   font-size:3rem;
-    line-height:1.2;
+  font-size: 3.8rem;
   margin-bottom: 20px;
   text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .hero p,
 .banner p {
-   font-size:1.05rem;
-    line-height:1.7;
-    max-width:600px;
+  font-size: 1.3rem;
+  max-width: 700px;
   margin: 0 auto 30px;
   opacity: 0.95;
 }
@@ -198,8 +186,7 @@ body {
   background: linear-gradient(90deg, var(--accent-yellow), #ffd54f);
   color: #333;
   border: none;
-  padding:12px 30px;
-font-size:1rem;
+  padding: 15px 45px;
   border-radius: 50px;
   font-weight: 600;
   font-size: 1.1rem;
@@ -247,8 +234,7 @@ font-size:1rem;
   text-align: center;
   font-weight: 700;
   color: var(--primary-blue);
-  font-size:2rem;
-    margin-bottom:35px;
+  margin-bottom: 50px;
   position: relative;
   padding-bottom: 15px;
 }
@@ -285,7 +271,7 @@ font-size:1rem;
 .kegiatan-card,
 .nilai-card {
   background: white;
-  border-radius: 14px;
+  border-radius: 20px;
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: relative;
@@ -473,7 +459,7 @@ font-size:1rem;
   color: var(--primary-blue);
   background: #e8f0fe;
   padding: 4px 16px;
-  border-radius: 14px;
+  border-radius: 20px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
@@ -526,7 +512,7 @@ font-size:1rem;
   color: #666;
   background: #f0f4f8;
   padding: 4px 14px;
-  border-radius: 14px;
+  border-radius: 20px;
   display: inline-block;
 }
 
@@ -642,7 +628,7 @@ font-size:1rem;
   background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
   color: white;
   padding: 22px 30px;
-  border-radius: 14px;
+  border-radius: 20px;
   margin: 35px 0 25px;
   text-align: center;
   position: relative;
@@ -718,7 +704,7 @@ font-size:1rem;
    ============================================ */
 .info-section {
   background: linear-gradient(135deg, #f8fbff, #e6f2ff);
-  padding: 60px 0;
+  padding: 80px 0;
 }
 
 .info-grid {
@@ -731,7 +717,7 @@ font-size:1rem;
 
 .info-item {
   background: white;
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 35px 25px;
   text-align: center;
   transition: all 0.3s ease;
@@ -939,7 +925,7 @@ font-size:1rem;
 }
 
 .kegiatan-content {
-  padding: 18px;
+  padding: 25px;
 }
 
 .kegiatan-title {
