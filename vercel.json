@@ -1,0 +1,32 @@
+{
+  "rewrites": [
+    {
+      "source": "/beranda",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profil",
+      "destination": "/profil.html"
+    },
+    {
+      "source": "/division",
+      "destination": "/division.html"
+    },
+    {
+      "source": "/materi",
+      "destination": "/materi.html"
+    },
+    {
+      "source": "/kegiatan",
+      "destination": "/kegiatan.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/detailkegiatan",
+      "destination": "/kegiatan_detail.html"
+    }
+  ]
+}
