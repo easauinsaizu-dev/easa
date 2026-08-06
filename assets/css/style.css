@@ -107,6 +107,10 @@ body {
   box-shadow: 0 5px 15px rgba(255, 213, 79, 0.3) !important;
 }
 
+.tentang-section .container {
+    padding-inline: 24px;
+}
+
 /* Navbar collapse - mobile */
 @media (max-width: 991px) {
   .navbar-collapse {
